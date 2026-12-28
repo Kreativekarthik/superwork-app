@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-nw06FBoU2j2vN2NFRKhxnl1cFouL2I6YbzDI2s4m40s='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Join SuperWork</title>
+<meta property="og:title" content="You’re invited to SuperWork">
+<meta property="og:description" content="A private app for our group: chat, calls and files.">
+<meta name="theme-color" content="#131418">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect x='32' y='32' width='960' height='960' rx='226' fill='%2314151a'/%3E%3Cpath d='M512 214c-176 0-312 122-312 280 0 86 40 160 106 211l-34 128c-4 16 12 29 27 22l142-66c23 4 47 6 71 6 176 0 312-122 312-281S688 214 512 214Z' fill='%2374b9f0'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: dark; --shell: #131418; --card: #1b1c22; --raise: #282a33; --text: #eeedf2; --muted: #a1a2af; --accent: #74b9f0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; align-content: center; justify-items: center; padding: 32px 20px; background: var(--shell); color: var(--text); font: 16px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  main { width: min(480px, 100%); }
+  svg { width: 72px; display: block; margin-bottom: 22px; }
+  h1 { font-size: 30px; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 8px; text-wrap: balance; }
+  p { margin: 0; color: var(--muted); }
+  ol { list-style: none; counter-reset: step; margin: 30px 0 0; padding: 0; display: grid; gap: 26px; }
+  li { counter-increment: step; display: grid; grid-template-columns: 34px 1fr; column-gap: 14px; }
+  li::before { content: counter(step); width: 34px; height: 34px; border-radius: 50%; background: var(--raise); display: grid; place-items: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+  li > div { padding-top: 4px; display: grid; gap: 6px; justify-items: start; }
+  h2 { font-size: 17px; margin: 0; }
+  a.button { margin-top: 8px; padding: 11px 22px; border-radius: 14px; font-weight: 600; text-decoration: none; background: var(--raise); color: var(--text); transition: filter .15s; }
+  a.button:hover { filter: brightness(1.15); }
+  a.button.main { background: var(--accent); color: #17181d; }
+  a.button.main:hover { filter: brightness(1.08); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  #note { margin-top: 26px; padding: 14px 16px; border-radius: 14px; background: var(--card); color: var(--text); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 1024 1024" aria-hidden="true"><rect x="32" y="32" width="960" height="960" rx="226" fill="#282a33"/><path d="M512 214c-176 0-312 122-312 280 0 86 40 160 106 211l-34 128c-4 16 12 29 27 22l142-66c23 4 47 6 71 6 176 0 312-122 312-281S688 214 512 214Z" fill="#74b9f0"/><path d="m396 396 104 98-104 98M556 600h92" fill="none" stroke="#14151a" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h1 id="title">SuperWork</h1>
+  <p id="intro">A private app for a small group. To join, you need an invite link from someone in it.</p>
+  <p id="note" hidden></p>
+  <ol>
+    <li><div>
+      <h2>Install SuperWork</h2>
+      <p>Open the file once it has downloaded. If Windows says it protected your PC, click “More info”, then “Run anyway”.</p>
+      <a class="button" id="get" href="https://github.com/Kreativekarthik/superwork-app/releases/latest/download/SuperWork-Setup.exe">Download for Windows</a>
+    </div></li>
+    <li id="join" hidden><div>
+      <h2>Come back here and join</h2>
+      <p>If your browser asks, let it open SuperWork.</p>
+      <a class="button main" id="open">Join in SuperWork</a>
+    </div></li>
+    <li id="sign" hidden><div>
+      <h2>Sign in with Google</h2>
+      <p>Use the Gmail address you gave to the person who invited you.</p>
+    </div></li>
+  </ol>
+</main>
+<script>
+const say = (id, text) => { document.getElementById(id).textContent = text; document.getElementById(id).hidden = false; };
+function show() {
+  const code = location.hash.slice(1);
+  const good = /^[0-9A-Za-z]{40,900}$/.test(code);
+  for (const id of ['join', 'sign']) document.getElementById(id).hidden = !good;
+  if (good) {
+    document.getElementById('open').href = 'superwork://join/' + code;
+    say('title', 'You’re invited to SuperWork');
+    say('intro', 'A private app for our group: chat, calls and files in one place.');
+  }
+  document.getElementById('note').hidden = true;
+  if (code && !good) say('note', 'This invite link is not complete. Ask for it again, and open the whole link.');
+  else if (!/Windows/.test(navigator.userAgent)) say('note', 'SuperWork is an app for Windows computers. Open this link on your PC.');
+}
+addEventListener('hashchange', show);
+show();
+</script>
+</body>
+</html>
